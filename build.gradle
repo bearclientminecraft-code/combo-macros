@@ -13,6 +13,7 @@ dependencies {
  testImplementation 'org.junit.jupiter:junit-jupiter'
  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
+sourceSets { main { java { srcDir 'common/src/main/java' } } }
 java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
 tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8'; options.compilerArgs += ['-Xlint:all', '-Xlint:-processing'] }
 test { useJUnitPlatform(); testLogging { events 'passed', 'skipped', 'failed' } }

@@ -20,13 +20,20 @@ jobs:
         with:
           gradle-version: 9.2.1
 
-      - name: Build
+      - name: Build 1.21.11
         run: gradle build -x test --stacktrace
 
-      - name: Upload jar
+      - name: Build 1.19.4, 1.19.2 and 1.18.2
+        run: |
+          for v in 1.19.4 1.19.2 1.18.2; do
+            gradle -p legacy/$v build --stacktrace
+          done
+
+      - name: Upload jars
         uses: actions/upload-artifact@v4
         with:
-          name: blossomaura-jar
+          name: blossomaura-jars
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            build/libs/blossomaura-*.jar
+            legacy/*/build/libs/blossomaura-*.jar
+            !**/*-sources.jar

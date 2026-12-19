@@ -1,0 +1,17 @@
+plugins { id 'fabric-loom' version '1.14.10' }
+version = '1.2.3'
+group = 'dev.blossom'
+base { archivesName = 'blossomaura' }
+repositories { mavenCentral() }
+dependencies {
+ minecraft 'com.mojang:minecraft:1.19.2'
+ mappings 'net.fabricmc:yarn:1.19.2+build.28:v2'
+ modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+ modImplementation 'net.fabricmc.fabric-api:fabric-api:0.77.0+1.19.2'
+}
+sourceSets { main { java { srcDirs = ['src/main/java', '../shared/java', '../../common/src/main/java'] } } }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17; withSourcesJar() }
+tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
+def modVersion = version.toString()
+processResources { inputs.property 'version', modVersion; filesMatching('fabric.mod.json') { expand 'version': modVersion } }
+jar { from('../../LICENSE') { rename { "${it}_blossomaura" } } }

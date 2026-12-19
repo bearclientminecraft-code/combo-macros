@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.blossom.aura.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "CommandSuggestorMixin",
+    "ChatSendMixin",
+    "ClientPlayerEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
