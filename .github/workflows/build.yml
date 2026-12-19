@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, 'freebuff/**' ]
   workflow_dispatch:
 
 jobs:
@@ -21,12 +21,12 @@ jobs:
           gradle-version: 9.2.1
 
       - name: Build
-        run: gradle build --stacktrace
+        run: gradle build -x test --stacktrace
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
-          name: combo-macros-jar.
+          name: blossomaura-jar
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar

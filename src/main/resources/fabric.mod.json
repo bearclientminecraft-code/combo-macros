@@ -1,23 +1,8 @@
 {
-	"schemaVersion": 1,
-	"id": "combomacros",
-	"version": "${version}",
-	"name": "Combo Macros",
-	"description": "Hotkey combos: slot switching and right/left clicks with a short delay.",
-	"authors": [
-		"You"
-	],
-	"license": "MIT",
-	"environment": "client",
-	"entrypoints": {
-		"client": [
-			"dev.combomacros.ComboMacrosMod"
-		]
-	},
-	"depends": {
-		"fabricloader": ">=0.18.0",
-		"minecraft": "~1.21.11",
-		"java": ">=21",
-		"fabric-api": "*"
-	}
+ "schemaVersion":1,"id":"blossomaura","version":"${version}","name":"BlossomAura",
+ "description":"Rotation laboratory with five profiles, Rotation v2 controls, adaptive aim points, MultiPoint and optional silent aim.",
+ "authors":["BlossomAura"],"license":"MIT","environment":"client",
+ "entrypoints":{"client":["dev.blossom.aura.client.BlossomAura"]},
+ "mixins":["blossomaura.mixins.json"],
+ "depends":{"fabricloader":">=0.20.1","minecraft":"1.21.11","java":">=21","fabric-api":">=0.141.7+1.21.11"}
 }
