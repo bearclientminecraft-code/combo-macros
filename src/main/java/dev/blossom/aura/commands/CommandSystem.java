@@ -47,7 +47,7 @@ public final class CommandSystem {
     try {
       List<String> a = CommandLexer.parse(input);
       if (a.isEmpty()) return;
-      String cmd = a.get(0).toLowerCase(Locale.ROOT);
+      String cmd = a.getFirst().toLowerCase(Locale.ROOT);
       var c = json.copy(host.config());
       switch (cmd) {
         case ".help" -> {

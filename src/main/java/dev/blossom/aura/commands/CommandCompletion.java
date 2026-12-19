@@ -34,12 +34,12 @@ public final class CommandCompletion {
 
   public static Result suggest(
       String input, int cursor, RotationConfig config, Collection<String> profiles) {
-    int caret = Math.max(0, Math.min(cursor, input.length()));
+    int caret = Math.clamp(cursor, 0, input.length());
     if (!input.startsWith(".") || caret < 1)
       return new Result(caret, caret, List.of(), "", List.of());
     Node root = grammar(config, profiles);
     List<Token> before = tokens(input.substring(0, caret));
-    Token active = before.get(before.size() - 1);
+    Token active = before.getLast();
     Node parent = root;
     for (int i = 0; i < before.size() - 1 && parent != null; i++)
       parent = parent.next(before.get(i).value);
